@@ -140,9 +140,9 @@
     <section id="coaches" class="light">
       <div class="wrap"><div class="section-head"><div><div class="eyebrow">Staff</div><h2>Coaches</h2></div></div>
         <div class="grid">
-          <article class="card coach-card"><div class="coach-photo initials">RC</div><div class="card-body"><h3>Ryan Carter</h3><span class="badge">Head Coach</span><p>Program builder focused on culture, community, and player development.</p></div></article>
-          <article class="card coach-card"><div class="coach-photo initials">JM</div><div class="card-body"><h3>Jake Monroe</h3><span class="badge">Offensive Coordinator</span><p>Spread option offense with tempo, motion, and explosive play design.</p></div></article>
-          <article class="card coach-card"><div class="coach-photo initials">TS</div><div class="card-body"><h3>Trevor Shaw</h3><span class="badge">Defensive Coordinator</span><p>Attack-style defense built around pursuit, takeaways, and pressure.</p></div></article>
+          <article class="card coach-card" onclick="openCoachProfile(0)"><div class="coach-photo initials">RC</div><div class="card-body"><h3>Ryan Carter</h3><span class="badge">Head Coach</span><p>Program builder focused on culture, community, and player development.</p></div></article>
+          <article class="card coach-card" onclick="openCoachProfile(1)"><div class="coach-photo initials">JM</div><div class="card-body"><h3>Jake Monroe</h3><span class="badge">Offensive Coordinator</span><p>Spread option offense with tempo, motion, and explosive play design.</p></div></article>
+          <article class="card coach-card" onclick="openCoachProfile(2)"><div class="coach-photo initials">TS</div><div class="card-body"><h3>Trevor Shaw</h3><span class="badge">Defensive Coordinator</span><p>Attack-style defense built around pursuit, takeaways, and pressure.</p></div></article>
         </div>
       </div>
     </section>
@@ -184,13 +184,52 @@
     </section>
   </main>
 
+
+  <div class="profile-modal" id="profileModal" onclick="closeProfileOnBackdrop(event)">
+    <div class="profile-panel" id="profilePanel"></div>
+  </div>
+
   <footer><div class="footer-grid"><div><div class="footer-logo">CV</div><h2>Central Valley Eagles Football</h2><p>HomeStand demo site for athletic programs.</p><p>© 2026 Central Valley Football. Demo content only.</p></div><div class="footer-links"><a href="live.html">Live Stats</a><a href="liftathon.html">Lift-A-Thon</a><a href="https://homestandathletics.com">HomeStand</a></div></div></footer>
 
   <script>
     const players=[
-      ['2','Eli Carter','QB','Sr.','6\'1','190'],['5','Jayden Cole','WR/DB','Jr.','5\'11','170'],['7','Noah Reed','WR','Sr.','6\'0','178'],['12','Sam Ortiz','K/P','Jr.','5\'10','165'],['21','Mason Brooks','RB','Sr.','5\'10','185'],['24','Ty Harris','DB','So.','5\'9','160'],['32','Luke Bennett','LB','Jr.','6\'0','195'],['44','Caleb Stone','LB','Sr.','6\'1','210'],['52','Owen Miller','DL','Sr.','6\'2','245'],['71','Grant Hayes','OL','Jr.','6\'3','275'],['74','Ben Walker','OL','Sr.','6\'4','285'],['88','Cole Ramsey','TE','Jr.','6\'2','220']
+      {num:'2',name:'Eli Carter',pos:'QB',cls:'Sr.',ht:"6'1",wt:'190',bio:'Senior quarterback and team captain. Controls the tempo of the offense and leads the Eagles passing attack.',stats:[['Passing','1,184 yds / 14 TD'],['Rushing','326 yds / 3 TD'],['GPA','3.7']]},
+      {num:'5',name:'Jayden Cole',pos:'WR/DB',cls:'Jr.',ht:"5'11",wt:'170',bio:'Two-way playmaker with explosive return ability. Featured receiver and starting corner.',stats:[['Receiving','512 yds / 7 TD'],['Return TD','2'],['Tackles','31']]},
+      {num:'7',name:'Noah Reed',pos:'WR',cls:'Sr.',ht:"6'0",wt:'178',bio:'Reliable senior wide receiver who stretches the field and creates explosive plays.',stats:[['Receiving','438 yds / 5 TD'],['Catches','34'],['YAC','186']]},
+      {num:'12',name:'Sam Ortiz',pos:'K/P',cls:'Jr.',ht:"5'10",wt:'165',bio:'Special teams specialist handling field goals, PATs, punts, and kickoff duties.',stats:[['FG','5/7'],['PAT','31/33'],['Punt Avg','38.4']]},
+      {num:'21',name:'Mason Brooks',pos:'RB',cls:'Sr.',ht:"5'10",wt:'185',bio:'Physical runner and red-zone finisher. Leads the Eagles in rushing touchdowns.',stats:[['Rushing','842 yds / 11 TD'],['Carries','128'],['YPC','6.6']]},
+      {num:'24',name:'Ty Harris',pos:'DB',cls:'So.',ht:"5'9",wt:'160',bio:'Young defensive back with range, ball skills, and a high football IQ.',stats:[['Tackles','43'],['INT','4'],['PBU','9']]},
+      {num:'32',name:'Luke Bennett',pos:'LB',cls:'Jr.',ht:"6'0",wt:'195',bio:'Inside linebacker who handles calls, alignments, and run fits for the defense.',stats:[['Tackles','59'],['TFL','8'],['Sacks','2']]},
+      {num:'44',name:'Caleb Stone',pos:'LB',cls:'Sr.',ht:"6'1",wt:'210',bio:'Senior defensive leader and leading tackler. Sets the tone with physical play.',stats:[['Tackles','74'],['TFL','12'],['Sacks','4']]},
+      {num:'52',name:'Owen Miller',pos:'DL',cls:'Sr.',ht:"6'2",wt:'245',bio:'Disruptive defensive lineman who creates pressure and controls gaps.',stats:[['Tackles','49'],['TFL','15'],['Sacks','7']]},
+      {num:'71',name:'Grant Hayes',pos:'OL',cls:'Jr.',ht:"6'3",wt:'275',bio:'Starting offensive lineman and key part of the Eagles rushing attack.',stats:[['Starts','8'],['Pancakes','21'],['Position','Guard']]},
+      {num:'74',name:'Ben Walker',pos:'OL',cls:'Sr.',ht:"6'4",wt:'285',bio:'Senior tackle and anchor of the offensive line.',stats:[['Starts','9'],['Pancakes','27'],['Position','Tackle']]},
+      {num:'88',name:'Cole Ramsey',pos:'TE',cls:'Jr.',ht:"6'2",wt:'220',bio:'Hybrid tight end who contributes in the run game and passing game.',stats:[['Receiving','186 yds / 3 TD'],['Blocks','Plus grader'],['Catches','16']]}
     ];
-    document.getElementById('rosterGrid').innerHTML=players.map(p=>`<article class="card player-card"><div class="player-photo"><span class="player-initial">${p[1].split(' ').map(x=>x[0]).join('')}</span><div class="jersey">#${p[0]}</div></div><div class="card-body"><div class="player-name">${p[1]}</div><div class="meta">${p[2]} • ${p[3]}</div><div class="statrow"><div class="stat"><span>Height</span>${p[4]}</div><div class="stat"><span>Weight</span>${p[5]}</div><div class="stat"><span>Team</span>Varsity</div></div></div></article>`).join('');
+
+    const coaches=[
+      {name:'Ryan Carter',title:'Head Coach',initials:'RC',email:'coachcarter@centralvalley.edu',bio:'Coach Carter is a program builder focused on culture, community, and player development. His goal is to connect the school, youth program, alumni, families, and sponsors through one modern digital home.'},
+      {name:'Jake Monroe',title:'Offensive Coordinator',initials:'JM',email:'jmonroe@centralvalley.edu',bio:'Coach Monroe leads a tempo-based spread option offense designed to create explosive plays and put athletes in space.'},
+      {name:'Trevor Shaw',title:'Defensive Coordinator',initials:'TS',email:'tshaw@centralvalley.edu',bio:'Coach Shaw coordinates an attacking defense built around pursuit, takeaways, pressure, and weekly player accountability.'}
+    ];
+
+    document.getElementById('rosterGrid').innerHTML=players.map((p,i)=>`<article class="card player-card" onclick="openPlayerProfile(${i})"><div class="player-photo"><span class="player-initial">${p.name.split(' ').map(x=>x[0]).join('')}</span><div class="jersey">#${p.num}</div></div><div class="card-body"><div class="player-name">${p.name}</div><div class="meta">${p.pos} • ${p.cls}</div><div class="statrow"><div class="stat"><span>Height</span>${p.ht}</div><div class="stat"><span>Weight</span>${p.wt}</div><div class="stat"><span>Team</span>Varsity</div></div><p class="card-hint">Click for profile</p></div></article>`).join('');
+
+    function openPlayerProfile(i){
+      const p=players[i];
+      document.getElementById('profilePanel').innerHTML=`<button class="close" onclick="closeProfile()">Close</button><div class="profile-hero"><div class="profile-photo"><span>${p.name.split(' ').map(x=>x[0]).join('')}</span><div class="profile-number">#${p.num}</div></div><div><div class="eyebrow">Player Profile</div><h2>${p.name}</h2><p>${p.pos} • ${p.cls} • ${p.ht} • ${p.wt}</p><div class="profile-stats">${p.stats.map(s=>`<div class="profile-stat"><span>${s[0]}</span><strong>${s[1]}</strong></div>`).join('')}</div></div></div><div class="profile-body"><h3>Bio</h3><p>${p.bio}</p><h3>Why this matters in HomeStand</h3><p>Player profiles can include Hudl links, measurables, season stats, academic info, social handles, recruiting notes, and sponsor-supported highlights.</p></div>`;
+      document.getElementById('profileModal').style.display='block';
+    }
+
+    function openCoachProfile(i){
+      const c=coaches[i];
+      document.getElementById('profilePanel').innerHTML=`<button class="close" onclick="closeProfile()">Close</button><div class="profile-hero"><div class="profile-photo coach"><span>${c.initials}</span></div><div><div class="eyebrow">Coaching Staff</div><h2>${c.name}</h2><p>${c.title}</p><a class="btn primary" href="mailto:${c.email}">Email Coach</a></div></div><div class="profile-body"><h3>Coach Bio</h3><p>${c.bio}</p><h3>HomeStand Demo Feature</h3><p>Coach cards can open full bios with contact info, role descriptions, photos, recruiting responsibilities, and social links.</p></div>`;
+      document.getElementById('profileModal').style.display='block';
+    }
+
+    function closeProfile(){document.getElementById('profileModal').style.display='none'}
+    function closeProfileOnBackdrop(e){if(e.target.id==='profileModal') closeProfile()}
+    document.addEventListener('keydown', e=>{if(e.key==='Escape') closeProfile()});
     function showStatTable(id, btn){document.querySelectorAll('.table-card').forEach(x=>x.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.querySelectorAll('.stats-tabs button').forEach(x=>x.classList.remove('active'));btn.classList.add('active')}
   </script>
 </body>
