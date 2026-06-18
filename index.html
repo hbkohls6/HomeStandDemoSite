@@ -4,11 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Central Valley Eagles Football | HomeStand Demo</title>
-  <meta name="description" content="HomeStand demo athletic program website for Central Valley Eagles Football." />
+  <meta name="description" content="HomeStand demo athletic program website featuring schedule, roster, coaches, sponsors, live stats, lift-a-thon, camps, news, and season player stats." />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="demo-ribbon">HOMESTAND DEMO SITE — Example Athletic Program Website</div>
+  <div class="demo-ribbon">HomeStand Demo Site • Example Athletic Program</div>
 
   <header class="topbar">
     <div class="nav">
@@ -19,14 +19,11 @@
           <div class="brand-sub">Eagles</div>
         </div>
       </a>
-
-      <button class="menu-btn" onclick="toggleMenu()">Menu</button>
-
+      <button class="menu-btn" onclick="document.getElementById('navLinks').classList.toggle('open')">Menu</button>
       <nav class="links" id="navLinks">
         <a href="#schedule">Schedule</a>
         <a href="#roster">Roster</a>
-        <a href="#coaches">Coaches</a>
-        <a href="#camp">Camps</a>
+        <a href="#stats">Season Stats</a>
         <a href="#sponsors">Sponsors</a>
         <a href="#news">News</a>
         <a href="live.html">Live Stats</a>
@@ -37,304 +34,164 @@
 
   <main>
     <section class="hero" id="home">
-      <div class="hero-pattern"></div>
+      <div class="hero-bg"></div>
       <div class="hero-content">
-        <div class="eyebrow">#EagleStandard</div>
+        <div class="eyebrow">#RiseAbove</div>
         <h1>Central Valley Eagles Football</h1>
-        <p>
-          A modern athletic program website built by HomeStand — schedules, rosters,
-          sponsors, camps, fundraising, live stats, and program updates in one place.
-        </p>
+        <p>A HomeStand demo site showing how an athletic program can manage its schedule, roster, player stats, sponsors, fundraising, news, camps, and live game-day experience from one modern digital home.</p>
         <div class="btns">
-          <a class="btn primary" href="#schedule">View Schedule</a>
-          <a class="btn secondary" href="live.html">View Live Stats Demo</a>
+          <a class="btn primary" href="live.html">View Live Stats</a>
+          <a class="btn secondary" href="liftathon.html">Live Lift-A-Thon</a>
+          <a class="btn secondary" href="#schedule">View Schedule</a>
         </div>
       </div>
     </section>
 
-    <section id="schedule" class="light">
+    <section class="light" id="features">
       <div class="wrap">
         <div class="section-head">
-          <div>
-            <div class="eyebrow">Season</div>
-            <h2>Schedule</h2>
-          </div>
-          <p>Game dates, locations, kickoff times, scores, ticket links, livestream information, and live stat access.</p>
+          <div><div class="eyebrow">Platform Preview</div><h2>Everything in one place</h2></div>
+          <p>This demo includes the high-value features coaches, families, sponsors, and fans actually use during the season.</p>
         </div>
-
-        <div class="schedule-card">
-          <div class="datebox"><span>Aug</span>23</div>
-          <div>
-            <div class="opponent">vs. Riverside Rams</div>
-            <div class="meta">Home • Eagle Stadium • 7:00 PM</div>
-            <div class="btns small">
-              <a class="btn primary" href="live.html">Live Stats</a>
-              <a class="btn secondary" href="#">Tickets</a>
-            </div>
-          </div>
-          <div class="badge">Week 1</div>
-        </div>
-
-        <div class="schedule-card">
-          <div class="datebox"><span>Aug</span>30</div>
-          <div>
-            <div class="opponent">@ Westbrook Warriors</div>
-            <div class="meta">Away • Westbrook HS • 7:00 PM</div>
-            <div class="btns small">
-              <a class="btn secondary" href="live.html">Stats Preview</a>
-            </div>
-          </div>
-          <div class="badge">Week 2</div>
-        </div>
-
-        <div class="schedule-card">
-          <div class="datebox"><span>Sep</span>06</div>
-          <div>
-            <div class="opponent">vs. North Ridge Knights</div>
-            <div class="meta">Home • Youth Night • 7:00 PM</div>
-            <div class="btns small">
-              <a class="btn secondary" href="#">Livestream</a>
-            </div>
-          </div>
-          <div class="badge">Week 3</div>
-        </div>
-
-        <div class="schedule-card">
-          <div class="datebox"><span>Sep</span>13</div>
-          <div>
-            <div class="opponent">@ Oak Hill Bears</div>
-            <div class="meta">Away • Oak Hill Stadium • 7:00 PM</div>
-          </div>
-          <div class="score">W 28-14</div>
-        </div>
-      </div>
-    </section>
-
-    <section id="roster">
-      <div class="wrap">
-        <div class="section-head">
-          <div>
-            <div class="eyebrow">Team</div>
-            <h2>Roster</h2>
-          </div>
-          <p>Player cards can include jersey number, class, position, height, weight, Hudl links, photos, and bios.</p>
-        </div>
-
         <div class="grid four">
-          <article class="card player-card" onclick="openPlayer('Mason Brooks', '22', 'RB / DB', 'Sr.', '5-10', '185', 'Explosive two-way player and team captain.')">
-            <div class="player-photo"><span>MB</span><div class="jersey">#22</div></div>
-            <div class="card-body"><div class="player-name">Mason Brooks</div><div class="meta">RB / DB • Sr.</div><div class="statrow"><div class="stat"><span>Ht</span>5-10</div><div class="stat"><span>Wt</span>185</div><div class="stat"><span>Team</span>Varsity</div></div></div>
-          </article>
+          <article class="card feature-card"><div class="feature-icon">🏈</div><h3>Team Website</h3><p>Roster, coaches, schedule, camps, news, gallery, and contact info.</p></article>
+          <article class="card feature-card"><div class="feature-icon">📊</div><h3>Live Stats</h3><p>Game tracker with score, field position, drive chart, team stats, and player leaders.</p></article>
+          <article class="card feature-card"><div class="feature-icon">💰</div><h3>Fundraising</h3><p>Live Lift-A-Thon scoreboard with athlete totals, sponsor calls-to-action, and progress tracking.</p></article>
+          <article class="card feature-card"><div class="feature-icon">🤝</div><h3>Sponsors</h3><p>Tiered sponsor recognition, clickable logos, and community partner visibility.</p></article>
+        </div>
+      </div>
+    </section>
 
-          <article class="card player-card" onclick="openPlayer('Eli Carter', '7', 'QB', 'Jr.', '6-1', '180', 'Returning starter with strong command of the offense.')">
-            <div class="player-photo"><span>EC</span><div class="jersey">#7</div></div>
-            <div class="card-body"><div class="player-name">Eli Carter</div><div class="meta">QB • Jr.</div><div class="statrow"><div class="stat"><span>Ht</span>6-1</div><div class="stat"><span>Wt</span>180</div><div class="stat"><span>Team</span>Varsity</div></div></div>
-          </article>
+    <section id="schedule">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="eyebrow">Season</div><h2>Schedule</h2></div>
+          <p>Game dates, locations, results, tickets, livestreams, and live stats links.</p>
+        </div>
+        <div class="schedule-card">
+          <div class="datebox">AUG<br><span>29</span></div>
+          <div><div class="opponent">vs. North Ridge</div><div class="meta">Central Valley Stadium • 7:00 PM</div><div class="btns mini"><a class="btn primary" href="live.html">Live Stats</a><a class="btn secondary" href="#">Tickets</a></div></div>
+          <div><span class="badge">Home</span></div>
+        </div>
+        <div class="schedule-card">
+          <div class="datebox">SEP<br><span>05</span></div>
+          <div><div class="opponent">at Brookfield</div><div class="meta">Brookfield Athletic Complex • 7:00 PM</div><div class="btns mini"><a class="btn primary" href="live.html">Live Stats</a><a class="btn secondary" href="#">Livestream</a></div></div>
+          <div><span class="badge">Away</span></div>
+        </div>
+        <div class="schedule-card">
+          <div class="datebox">SEP<br><span>12</span></div>
+          <div><div class="opponent">vs. Riverside</div><div class="meta">Central Valley Stadium • 7:00 PM</div><div class="btns mini"><a class="btn secondary" href="live.html">Stats / Box Score</a></div></div>
+          <div><span class="badge">W</span><div class="score">28-21</div></div>
+        </div>
+        <div class="schedule-card">
+          <div class="datebox">SEP<br><span>19</span></div>
+          <div><div class="opponent">vs. Eastview</div><div class="meta">Homecoming • 7:00 PM</div><div class="btns mini"><a class="btn primary" href="live.html">Live Stats</a></div></div>
+          <div><span class="badge">Home</span></div>
+        </div>
+      </div>
+    </section>
 
-          <article class="card player-card" onclick="openPlayer('Noah Reed', '55', 'OL / DL', 'Sr.', '6-3', '265', 'Physical line leader and anchor up front.')">
-            <div class="player-photo"><span>NR</span><div class="jersey">#55</div></div>
-            <div class="card-body"><div class="player-name">Noah Reed</div><div class="meta">OL / DL • Sr.</div><div class="statrow"><div class="stat"><span>Ht</span>6-3</div><div class="stat"><span>Wt</span>265</div><div class="stat"><span>Team</span>Varsity</div></div></div>
-          </article>
+    <section id="roster" class="light">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="eyebrow">Team</div><h2>Roster</h2></div>
+          <p>Clickable player cards with class, position, size, and profile information.</p>
+        </div>
+        <div class="grid four" id="rosterGrid"></div>
+      </div>
+    </section>
 
-          <article class="card player-card" onclick="openPlayer('Jalen Price', '3', 'WR / CB', 'So.', '5-11', '165', 'Dynamic perimeter player with big-play ability.')">
-            <div class="player-photo"><span>JP</span><div class="jersey">#3</div></div>
-            <div class="card-body"><div class="player-name">Jalen Price</div><div class="meta">WR / CB • So.</div><div class="statrow"><div class="stat"><span>Ht</span>5-11</div><div class="stat"><span>Wt</span>165</div><div class="stat"><span>Team</span>Varsity</div></div></div>
-          </article>
+    <section id="stats">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="eyebrow">Performance</div><h2>Season Player Stats</h2></div>
+          <p>This is the area you mentioned. It was not fully built yet in the earlier demo, so this version adds a dedicated season stats section.</p>
+        </div>
+        <div class="stats-tabs">
+          <button class="active" onclick="showStatTable('offense', this)">Offense</button>
+          <button onclick="showStatTable('defense', this)">Defense</button>
+          <button onclick="showStatTable('special', this)">Special Teams</button>
+        </div>
+        <div class="table-card" id="offense">
+          <table><thead><tr><th>Player</th><th>Pos</th><th>Rush Yds</th><th>Pass Yds</th><th>Rec Yds</th><th>TD</th></tr></thead><tbody>
+            <tr><td>Mason Brooks</td><td>RB</td><td>742</td><td>0</td><td>164</td><td>11</td></tr>
+            <tr><td>Eli Carter</td><td>QB</td><td>326</td><td>1,184</td><td>0</td><td>17</td></tr>
+            <tr><td>Jayden Cole</td><td>WR</td><td>42</td><td>0</td><td>512</td><td>7</td></tr>
+            <tr><td>Noah Reed</td><td>WR</td><td>0</td><td>0</td><td>438</td><td>5</td></tr>
+          </tbody></table>
+        </div>
+        <div class="table-card hidden" id="defense">
+          <table><thead><tr><th>Player</th><th>Pos</th><th>Tackles</th><th>TFL</th><th>Sacks</th><th>INT</th></tr></thead><tbody>
+            <tr><td>Caleb Stone</td><td>LB</td><td>74</td><td>12</td><td>4</td><td>1</td></tr>
+            <tr><td>Owen Miller</td><td>DL</td><td>49</td><td>15</td><td>7</td><td>0</td></tr>
+            <tr><td>Ty Harris</td><td>DB</td><td>43</td><td>2</td><td>0</td><td>4</td></tr>
+            <tr><td>Luke Bennett</td><td>LB</td><td>59</td><td>8</td><td>2</td><td>1</td></tr>
+          </tbody></table>
+        </div>
+        <div class="table-card hidden" id="special">
+          <table><thead><tr><th>Player</th><th>Role</th><th>FG</th><th>PAT</th><th>Avg Punt</th><th>Return TD</th></tr></thead><tbody>
+            <tr><td>Sam Ortiz</td><td>K/P</td><td>5/7</td><td>31/33</td><td>38.4</td><td>0</td></tr>
+            <tr><td>Jayden Cole</td><td>KR/PR</td><td>-</td><td>-</td><td>-</td><td>2</td></tr>
+          </tbody></table>
         </div>
       </div>
     </section>
 
     <section id="coaches" class="light">
-      <div class="wrap">
-        <div class="section-head">
-          <div><div class="eyebrow">Staff</div><h2>Coaches</h2></div>
-          <p>Show staff bios, contact links, roles, photos, and recruiting information.</p>
-        </div>
-
+      <div class="wrap"><div class="section-head"><div><div class="eyebrow">Staff</div><h2>Coaches</h2></div></div>
         <div class="grid">
-          <article class="card">
-            <div class="coach-photo">RC</div>
-            <div class="card-body"><h3>Ryan Carter</h3><span class="badge">Head Coach</span><p>Program builder focused on toughness, accountability, and community pride.</p></div>
-          </article>
-          <article class="card">
-            <div class="coach-photo">JM</div>
-            <div class="card-body"><h3>Jake Miller</h3><span class="badge">Offensive Coordinator</span><p>Leads offensive installation, QB development, and weekly game planning.</p></div>
-          </article>
-          <article class="card">
-            <div class="coach-photo">TS</div>
-            <div class="card-body"><h3>Trevor Shaw</h3><span class="badge">Defensive Coordinator</span><p>Builds weekly defensive plans and oversees linebacker development.</p></div>
-          </article>
+          <article class="card coach-card"><div class="coach-photo initials">RC</div><div class="card-body"><h3>Ryan Carter</h3><span class="badge">Head Coach</span><p>Program builder focused on culture, community, and player development.</p></div></article>
+          <article class="card coach-card"><div class="coach-photo initials">JM</div><div class="card-body"><h3>Jake Monroe</h3><span class="badge">Offensive Coordinator</span><p>Spread option offense with tempo, motion, and explosive play design.</p></div></article>
+          <article class="card coach-card"><div class="coach-photo initials">TS</div><div class="card-body"><h3>Trevor Shaw</h3><span class="badge">Defensive Coordinator</span><p>Attack-style defense built around pursuit, takeaways, and pressure.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="sponsors">
+      <div class="wrap">
+        <div class="section-head"><div><div class="eyebrow">Community</div><h2>Sponsors</h2></div><p>Tiered sponsor recognition with logos, links, and clear value for community partners.</p></div>
+        <div class="sponsor-level"><h3>Championship Partners</h3><div class="grid four">
+          <article class="card sponsor-card"><div class="sponsor-logo fake">CV Bank</div><div class="card-body"><h3>Central Valley Bank</h3><p class="meta">Championship Partner</p></div></article>
+          <article class="card sponsor-card"><div class="sponsor-logo fake">Peak PT</div><div class="card-body"><h3>Peak Performance PT</h3><p class="meta">Championship Partner</p></div></article>
+        </div></div>
+        <div class="sponsor-level"><h3>Varsity Partners</h3><div class="grid four">
+          <article class="card sponsor-card"><div class="sponsor-logo fake">Iron Co.</div><div class="card-body"><h3>Iron Valley Construction</h3><p class="meta">Varsity Partner</p></div></article>
+          <article class="card sponsor-card"><div class="sponsor-logo fake">Pizza</div><div class="card-body"><h3>Main Street Pizza</h3><p class="meta">Varsity Partner</p></div></article>
+          <article class="card sponsor-card"><div class="sponsor-logo fake">Auto</div><div class="card-body"><h3>Eagle Auto Group</h3><p class="meta">Varsity Partner</p></div></article>
+        </div></div>
+        <div class="sponsor-cta"><div><h3>Interested in supporting the Eagles?</h3><p>Sponsor packages can include website placement, game-day recognition, fundraiser visibility, and social media promotion.</p></div><a class="btn primary" href="#">Become a Sponsor</a></div>
+      </div>
+    </section>
+
+    <section id="news" class="light">
+      <div class="wrap">
+        <div class="section-head"><div><div class="eyebrow">Program</div><h2>News</h2></div><p>Program updates, camp announcements, fundraising milestones, and game recaps.</p></div>
+        <div class="grid">
+          <article class="card news-card"><div class="news-img grad1"></div><div class="card-body"><span class="badge">Fundraising</span><h3>Lift-A-Thon passes $18,000</h3><p>The Eagles community continues to rally around the weight room renovation campaign.</p></div></article>
+          <article class="card news-card"><div class="news-img grad2"></div><div class="card-body"><span class="badge">Camp</span><h3>Youth camp registration opens</h3><p>Future Eagles camp returns in July with skill sessions, competition, and team-building.</p></div></article>
+          <article class="card news-card"><div class="news-img grad3"></div><div class="card-body"><span class="badge">Game Week</span><h3>Home opener set for Friday</h3><p>Central Valley opens at home with live stats, sponsor recognition, and student section theme night.</p></div></article>
         </div>
       </div>
     </section>
 
     <section id="camp">
-      <div class="wrap">
-        <div class="section-head">
-          <div><div class="eyebrow">Future Eagles</div><h2>Camps</h2></div>
-          <p>Promote youth camps, collect registrations, and link to payment forms.</p>
-        </div>
-
+      <div class="wrap"><div class="section-head"><div><div class="eyebrow">Future Eagles</div><h2>Camps</h2></div></div>
         <div class="grid">
-          <article class="card">
-            <div class="card-body">
-              <span class="badge">K–4th</span>
-              <h3>Future Eagles Camp</h3>
-              <p>Fun football fundamentals, games, and skill stations led by the high school staff and players.</p>
-              <p class="meta">July 12 • 9:00–10:30 AM • $25</p>
-              <a class="btn primary" href="#">Register Now</a>
-            </div>
-          </article>
-          <article class="card">
-            <div class="card-body">
-              <span class="badge">5th–8th</span>
-              <h3>Eagle Academy</h3>
-              <p>A middle school camp built to introduce program standards, base schemes, and position fundamentals.</p>
-              <p class="meta">July 12 • 11:30 AM–1:30 PM • $35</p>
-              <a class="btn primary" href="#">Register Now</a>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="sponsors" class="light">
-      <div class="wrap">
-        <div class="section-head">
-          <div><div class="eyebrow">Community</div><h2>Sponsors</h2></div>
-          <p>Give sponsors visibility through logos, links, tiers, and calls to action.</p>
-        </div>
-
-        <div class="sponsor-level">
-          <h3>All-American Sponsors</h3>
-          <div class="grid four">
-            <article class="card sponsor"><div class="sponsor-logo">IRONWOOD<br>BANK</div><div class="card-body"><h3>Ironwood Bank</h3><div class="meta">All-American</div></div></article>
-            <article class="card sponsor"><div class="sponsor-logo">PEAK<br>PERFORMANCE</div><div class="card-body"><h3>Peak Performance PT</h3><div class="meta">All-American</div></div></article>
-          </div>
-        </div>
-
-        <div class="sponsor-level">
-          <h3>Varsity Sponsors</h3>
-          <div class="grid four">
-            <article class="card sponsor"><div class="sponsor-logo">MAIN STREET<br>PIZZA</div><div class="card-body"><h3>Main Street Pizza</h3><div class="meta">Varsity</div></div></article>
-            <article class="card sponsor"><div class="sponsor-logo">VALLEY<br>INSURANCE</div><div class="card-body"><h3>Valley Insurance</h3><div class="meta">Varsity</div></div></article>
-            <article class="card sponsor"><div class="sponsor-logo">EAGLE<br>CONSTRUCTION</div><div class="card-body"><h3>Eagle Construction</h3><div class="meta">Varsity</div></div></article>
-            <article class="card sponsor"><div class="sponsor-logo">HOMETOWN<br>AUTO</div><div class="card-body"><h3>Hometown Auto</h3><div class="meta">Varsity</div></div></article>
-          </div>
-        </div>
-
-        <div class="sponsor-cta">
-          <div>
-            <h3>Interested in supporting Central Valley Football?</h3>
-            <p>HomeStand makes it easy to promote sponsor tiers, logos, links, fundraising campaigns, and community partners.</p>
-          </div>
-          <a class="btn primary" href="#">Become a Sponsor</a>
-        </div>
-      </div>
-    </section>
-
-    <section id="news">
-      <div class="wrap">
-        <div class="section-head">
-          <div><div class="eyebrow">Program</div><h2>News</h2></div>
-          <p>Keep families, fans, sponsors, and athletes updated with program announcements.</p>
-        </div>
-
-        <div class="grid">
-          <article class="card news-card">
-            <div class="news-img">CAMP</div>
-            <div class="card-body"><span class="badge">Camp</span><h3>Summer Camp Registration Opens</h3><div class="meta">June 17, 2026</div><p>Future Eagles Camp and Eagle Academy registration are now open for youth athletes.</p></div>
-          </article>
-          <article class="card news-card">
-            <div class="news-img">FUNDRAISER</div>
-            <div class="card-body"><span class="badge">Fundraising</span><h3>Lift-A-Thon Sets New Goal</h3><div class="meta">June 10, 2026</div><p>The program is aiming to raise $20,000 for equipment, travel, meals, and player development.</p></div>
-          </article>
-          <article class="card news-card">
-            <div class="news-img">GAME WEEK</div>
-            <div class="card-body"><span class="badge">Game Week</span><h3>Eagles Open Season at Home</h3><div class="meta">August 19, 2026</div><p>Central Valley opens the season Friday night at Eagle Stadium against Riverside.</p></div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="gallery" class="light">
-      <div class="wrap">
-        <div class="section-head">
-          <div><div class="eyebrow">Media</div><h2>Gallery</h2></div>
-          <p>Highlight game nights, workouts, camps, community events, and sponsor moments.</p>
-        </div>
-        <div class="grid">
-          <article class="card"><div class="gallery-img">FRIDAY NIGHT</div><div class="card-body"><h3>Home Opener</h3><div class="meta">Eagle Stadium</div></div></article>
-          <article class="card"><div class="gallery-img">WEIGHT ROOM</div><div class="card-body"><h3>Summer Training</h3><div class="meta">The Iron Nest</div></div></article>
-          <article class="card"><div class="gallery-img">COMMUNITY</div><div class="card-body"><h3>Youth Night</h3><div class="meta">Future Eagles</div></div></article>
-        </div>
-      </div>
-    </section>
-
-    <section class="dark">
-      <div class="wrap">
-        <div class="section-head">
-          <div><div class="eyebrow">Powered by HomeStand</div><h2>Built for Athletic Programs</h2></div>
-          <p>This demo shows how one program site can connect rosters, schedules, sponsors, fundraising, camps, news, and live stats.</p>
-        </div>
-        <div class="btns">
-          <a class="btn primary" href="https://homestandathletics.com" target="_blank" rel="noopener">Request a Demo</a>
-          <a class="btn secondary" href="live.html">View Live Stats</a>
+          <article class="card"><div class="card-body"><span class="badge">K-4</span><h3>Future Eagles Camp</h3><p>Fun fundamentals, games, snack, and T-shirt included.</p><p class="meta">July 11 • 9:00-10:30 AM • $25</p><a class="btn primary" href="#">Register Now</a></div></article>
+          <article class="card"><div class="card-body"><span class="badge">5-8</span><h3>Eagles Academy</h3><p>Practice-style camp introducing offensive, defensive, and special teams basics.</p><p class="meta">July 11 • 11:30 AM-1:30 PM • $35</p><a class="btn primary" href="#">Register Now</a></div></article>
         </div>
       </div>
     </section>
   </main>
 
-  <footer>
-    <div class="footer-grid">
-      <div>
-        <div class="footer-logo">CV</div>
-        <h2>Central Valley Eagles Football</h2>
-        <p>HomeStand demo athletic program website.</p>
-        <p>© 2026 Central Valley Eagles Football. Demo content only.</p>
-      </div>
-      <div class="footer-links">
-        <a href="#schedule">Schedule</a>
-        <a href="#roster">Roster</a>
-        <a href="live.html">Live Stats</a>
-        <a href="liftathon.html">Lift-A-Thon</a>
-        <a href="https://homestandathletics.com" target="_blank" rel="noopener">HomeStand</a>
-      </div>
-    </div>
-  </footer>
-
-  <div class="profile" id="profile">
-    <div class="profile-inner" id="profileInner"></div>
-  </div>
+  <footer><div class="footer-grid"><div><div class="footer-logo">CV</div><h2>Central Valley Eagles Football</h2><p>HomeStand demo site for athletic programs.</p><p>© 2026 Central Valley Football. Demo content only.</p></div><div class="footer-links"><a href="live.html">Live Stats</a><a href="liftathon.html">Lift-A-Thon</a><a href="https://homestandathletics.com">HomeStand</a></div></div></footer>
 
   <script>
-    function toggleMenu(){
-      document.getElementById('navLinks').classList.toggle('open');
-    }
-
-    function openPlayer(name, number, position, year, height, weight, bio){
-      document.getElementById('profileInner').innerHTML = `
-        <button class="close" onclick="closeProfile()">Close</button>
-        <div class="profile-hero">
-          <div class="profile-img">#${number}</div>
-          <div>
-            <div class="eyebrow">${position}</div>
-            <h2>${name}</h2>
-            <p>${year} • ${height} • ${weight}</p>
-            <a class="btn primary" href="#">View Hudl</a>
-          </div>
-        </div>
-        <div class="card-body">
-          <h3>Player Bio</h3>
-          <p>${bio}</p>
-        </div>
-      `;
-      document.getElementById('profile').style.display='block';
-    }
-
-    function closeProfile(){
-      document.getElementById('profile').style.display='none';
-    }
+    const players=[
+      ['2','Eli Carter','QB','Sr.','6\'1','190'],['5','Jayden Cole','WR/DB','Jr.','5\'11','170'],['7','Noah Reed','WR','Sr.','6\'0','178'],['12','Sam Ortiz','K/P','Jr.','5\'10','165'],['21','Mason Brooks','RB','Sr.','5\'10','185'],['24','Ty Harris','DB','So.','5\'9','160'],['32','Luke Bennett','LB','Jr.','6\'0','195'],['44','Caleb Stone','LB','Sr.','6\'1','210'],['52','Owen Miller','DL','Sr.','6\'2','245'],['71','Grant Hayes','OL','Jr.','6\'3','275'],['74','Ben Walker','OL','Sr.','6\'4','285'],['88','Cole Ramsey','TE','Jr.','6\'2','220']
+    ];
+    document.getElementById('rosterGrid').innerHTML=players.map(p=>`<article class="card player-card"><div class="player-photo"><span class="player-initial">${p[1].split(' ').map(x=>x[0]).join('')}</span><div class="jersey">#${p[0]}</div></div><div class="card-body"><div class="player-name">${p[1]}</div><div class="meta">${p[2]} • ${p[3]}</div><div class="statrow"><div class="stat"><span>Height</span>${p[4]}</div><div class="stat"><span>Weight</span>${p[5]}</div><div class="stat"><span>Team</span>Varsity</div></div></div></article>`).join('');
+    function showStatTable(id, btn){document.querySelectorAll('.table-card').forEach(x=>x.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.querySelectorAll('.stats-tabs button').forEach(x=>x.classList.remove('active'));btn.classList.add('active')}
   </script>
 </body>
 </html>
