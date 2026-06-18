@@ -3,144 +3,118 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Evergreen Football Live Stats</title>
-  <link rel="stylesheet" href="live-styles.css" />
+  <title>Live Stats Demo | Central Valley Eagles</title>
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <div class="demo-ribbon">HOMESTAND DEMO SITE — Live Stats Example</div>
+
   <header class="topbar">
-    <div>
-      <p class="eyebrow">Evergreen Vikings Football</p>
-      <h1>Live Gamecast</h1>
+    <div class="nav">
+      <a class="brand" href="index.html">
+        <div class="brand-logo">CV</div>
+        <div>
+          <div class="brand-title">Central Valley Football</div>
+          <div class="brand-sub">Live Stats</div>
+        </div>
+      </a>
+      <nav class="links">
+        <a href="index.html">Home</a>
+        <a href="index.html#schedule">Schedule</a>
+        <a href="liftathon.html">Lift-A-Thon</a>
+      </nav>
     </div>
-    <a class="nav-link" href="index.html">Back to Home</a>
   </header>
 
-  <main class="page-grid">
-    <section class="scoreboard card wide">
-      <div class="team" id="homeTeamBox">
-        <div class="team-logo-wrap"><img id="homeLogo" class="team-logo" alt="Home team logo"></div>
-        <div class="team-copy">
-          <span id="homeName">Evergreen</span>
-          <small id="homePossession">● Ball</small>
-        </div>
-        <strong id="homeScore">0</strong>
+  <section class="live-hero">
+    <div class="scoreboard">
+      <div class="team-score">
+        <h2>Central Valley</h2>
+        <div class="score-num">28</div>
       </div>
-      <div class="game-info">
-        <span id="gameStatus">PREGAME</span>
-        <span id="quarter">Q1</span>
-        <span id="clock">12:00</span>
-        <span id="downDistance">1st & 10</span>
-        <span id="ballSpot">Ball on EVG 35</span>
+      <div>
+        <div class="game-status">3rd Quarter • 6:42</div>
+        <p>Demo Game Tracker</p>
       </div>
-      <div class="team right" id="awayTeamBox">
-        <strong id="awayScore">0</strong>
-        <div class="team-copy">
-          <span id="awayName">Opponent</span>
-          <small id="awayPossession">● Ball</small>
-        </div>
-        <div class="team-logo-wrap"><img id="awayLogo" class="team-logo" alt="Away team logo"></div>
+      <div class="team-score">
+        <h2>Riverside</h2>
+        <div class="score-num">17</div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section class="card wide compact-tabs-card">
-      <div class="live-tabs">
-        <button class="tab-btn active" onclick="showLiveTab('gamecast', this)">Gamecast</button>
-        <button class="tab-btn" onclick="showLiveTab('teamstats', this)">Team Stats</button>
-        <button class="tab-btn" onclick="showLiveTab('playerstats', this)">Player Stats</button>
-        <button class="tab-btn" onclick="showLiveTab('boxscore', this)">Box Score</button>
+  <section class="light">
+    <div class="wrap">
+      <div class="section-head">
+        <div><div class="eyebrow">Game Flow</div><h2>Live Stats</h2></div>
+        <p>This shows how a coach or stat keeper could update scores, team stats, player stats, and game flow during a live event.</p>
       </div>
-    </section>
 
-    <section class="live-tab-panel active" id="tab-gamecast">
-      <section class="card wide">
-        <h2>Field Position</h2>
-        <div class="field-wrap">
-          <div class="football-field">
-            <div class="endzone left"><span id="leftEndzoneText">EVG</span></div>
-            <div class="endzone right"><span id="rightEndzoneText">OPP</span></div>
-            <div class="field-stripes"></div>
-            <div class="hash-row top-hash"></div>
-            <div class="hash-row bottom-hash"></div>
-            <div class="yard-num y10 left-num">10</div><div class="yard-num y20 left-num">20</div><div class="yard-num y30 left-num">30</div><div class="yard-num y40 left-num">40</div><div class="yard-num y50">50</div><div class="yard-num y60 right-num">40</div><div class="yard-num y70 right-num">30</div><div class="yard-num y80 right-num">20</div><div class="yard-num y90 right-num">10</div>
-            <div class="first-down-line" id="firstDownLine"></div>
-            <div class="line-of-scrimmage" id="lineOfScrimmage"></div>
-            <div class="ball-marker" id="ballMarker">🏈</div>
-            <div class="big-play-banner" id="bigPlayBanner"></div>
+      <div class="live-grid">
+        <article class="card">
+          <div class="card-body">
+            <h3>Team Stats</h3>
+            <table class="stat-table">
+              <tr><th>Category</th><th>CV</th><th>RHS</th></tr>
+              <tr><td>Total Yards</td><td>346</td><td>219</td></tr>
+              <tr><td>Rushing Yards</td><td>224</td><td>88</td></tr>
+              <tr><td>Passing Yards</td><td>122</td><td>131</td></tr>
+              <tr><td>First Downs</td><td>18</td><td>11</td></tr>
+              <tr><td>Turnovers</td><td>1</td><td>2</td></tr>
+              <tr><td>Penalties</td><td>4-35</td><td>6-55</td></tr>
+            </table>
           </div>
-          <div class="field-labels"><span id="leftFieldLabel">EVG Goal</span><span>50</span><span id="rightFieldLabel">Opponent Goal</span></div>
-        </div>
-      </section>
+        </article>
 
-      <section class="card">
-        <h2>Current Drive</h2>
-        <div id="driveSummary" class="drive-summary">No plays entered yet.</div>
-      </section>
+        <article class="card">
+          <div class="card-body">
+            <h3>Game Feed</h3>
+            <div class="feed">
+              <div class="feed-item"><div class="feed-time">3Q 6:42</div>Mason Brooks 18-yard TD run. XP good.</div>
+              <div class="feed-item"><div class="feed-time">3Q 8:11</div>Central Valley forces turnover on downs at midfield.</div>
+              <div class="feed-item"><div class="feed-time">3Q 10:03</div>Riverside field goal good from 31 yards.</div>
+              <div class="feed-item"><div class="feed-time">HALF</div>Central Valley leads 21-14.</div>
+            </div>
+          </div>
+        </article>
+      </div>
 
-      <section class="card">
-        <h2>Quick Team Stats</h2>
-        <div class="stat-grid">
-          <div><span>Total Yards</span><strong id="totalYards">0</strong></div>
-          <div><span>Rush Yards</span><strong id="rushYards">0</strong></div>
-          <div><span>Pass Yards</span><strong id="passYards">0</strong></div>
-          <div><span>First Downs</span><strong id="firstDowns">0</strong></div>
-          <div><span>Turnovers</span><strong id="turnovers">0</strong></div>
-          <div><span>Penalties</span><strong id="penalties">0</strong></div>
-        </div>
-      </section>
+      <div class="grid" style="margin-top:20px">
+        <article class="card">
+          <div class="card-body">
+            <h3>Leading Rusher</h3>
+            <p class="opponent">#22 Mason Brooks</p>
+            <p class="meta">18 carries • 154 yards • 3 TD</p>
+          </div>
+        </article>
 
-      <section class="card wide">
-        <h2>Scoring Summary</h2>
-        <div id="scoringSummary" class="play-feed">No scoring plays yet.</div>
-      </section>
+        <article class="card">
+          <div class="card-body">
+            <h3>Leading Passer</h3>
+            <p class="opponent">#7 Eli Carter</p>
+            <p class="meta">9/14 • 122 yards • 1 TD</p>
+          </div>
+        </article>
 
-      <section class="card wide">
-        <h2>Play-by-Play</h2>
-        <div id="playFeed" class="play-feed">No plays yet.</div>
-      </section>
-    </section>
+        <article class="card">
+          <div class="card-body">
+            <h3>Defensive Leader</h3>
+            <p class="opponent">#55 Noah Reed</p>
+            <p class="meta">7 tackles • 2 TFL • 1 sack</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
 
-    <section class="live-tab-panel" id="tab-teamstats">
-      <section class="card wide">
-        <h2>Team Stats</h2>
-        <div id="teamStatsTable" class="table-wrap"></div>
-      </section>
-    </section>
-
-    <section class="live-tab-panel" id="tab-playerstats">
-      <section class="card wide player-team-card">
-        <h2>Player Stats</h2>
-        <div id="playerTeamTabs" class="team-toggle"></div>
-      </section>
-      <section class="card wide">
-        <h2>Passing</h2>
-        <div id="passingStats" class="table-wrap">No passing stats yet.</div>
-      </section>
-      <section class="card wide">
-        <h2>Rushing</h2>
-        <div id="rushingStats" class="table-wrap">No rushing stats yet.</div>
-      </section>
-      <section class="card wide">
-        <h2>Receiving</h2>
-        <div id="receivingStats" class="table-wrap">No receiving stats yet.</div>
-      </section>
-      <section class="card wide">
-        <h2>Defense</h2>
-        <div id="defenseLeaders" class="leaders">No defensive stats yet.</div>
-      </section>
-    </section>
-
-    <section class="live-tab-panel" id="tab-boxscore">
-      <section class="card wide">
-        <h2>Box Score</h2>
-        <div id="boxScoreTable" class="table-wrap"></div>
-      </section>
-    </section>
-  </main>
-
-  <script src="live-script.js"></script>
-  <script>
-    renderLivePage();
-    setInterval(renderLivePage, 1500);
-  </script>
+  <section class="dark">
+    <div class="wrap">
+      <div class="section-head">
+        <div><div class="eyebrow">HomeStand Live</div><h2>Built for Game Night</h2></div>
+        <p>A simplified stat input tool can power public live stats, box scores, team records, and player leaders.</p>
+      </div>
+      <a class="btn primary" href="https://homestandathletics.com" target="_blank" rel="noopener">Request a HomeStand Demo</a>
+    </div>
+  </section>
 </body>
 </html>
