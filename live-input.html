@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Live Stat Input</title>
+  <link rel="stylesheet" href="live-styles.css" />
+</head>
+<body class="input-page">
+  <header class="topbar compact-topbar">
+    <div>
+      <p class="eyebrow">Coach / Stat Tracker</p>
+      <h1>Live Input</h1>
+    </div>
+    <a class="nav-link" href="live.html">View Live Page</a>
+  </header>
+
+  <main class="stat-console">
+    <section class="game-select-bar card">
+      <label>Game
+        <select id="gameSelect" onchange="changeInputGame()"><option value="">Current / Manual Game</option></select>
+      </label>
+      <span id="gameSelectHelp">Select the game being tracked. Each game keeps its own live stats.</span>
+      <a class="secondary tiny" id="publicGameLink" href="live.html" target="_blank">Open Live View</a>
+    </section>
+
+    <section class="status-bar card">
+      <div class="possession-buttons">
+        <button id="posHomeBtn" onclick="setPossession('home')">EVG Ball</button>
+        <button id="posAwayBtn" onclick="setPossession('away')">OPP Ball</button>
+      </div>
+      <strong id="statusPreview">Q1 12:00 • EVG Ball • 1st & 10</strong>
+      <button class="secondary tiny" onclick="undoLastPlay()">Undo</button>
+      <button class="danger tiny" onclick="resetGame()">Reset</button>
+    </section>
+
+    <section class="game-tools card">
+      <div class="micro-row">
+        <label>Qtr
+          <select id="quarterInput"><option>Q1</option><option>Q2</option><option>Q3</option><option>Q4</option><option>OT</option></select>
+        </label>
+        <label>Clock <input id="clockInput" value="12:00" /></label>
+        <label>Down
+          <select id="downInput"><option>1st</option><option>2nd</option><option>3rd</option><option>4th</option></select>
+        </label>
+        <label>Dist <input id="distanceInput" type="number" value="10" /></label>
+        <label>Spot
+          <select id="ballTeamInput"><option value="EVG">EVG</option><option value="OPP">OPP</option></select>
+        </label>
+        <label>Yd <input id="yardLineInput" type="number" min="1" max="50" value="35" /></label>
+        <button class="secondary tiny" onclick="saveGameStatus(false)">Save</button>
+        <button class="secondary tiny" onclick="flipField()">Flip</button>
+      </div>
+      <div class="clock-tools slim">
+        <button onclick="adjustClock(-15)">-15</button>
+        <button onclick="adjustClock(-30)">-30</button>
+        <button onclick="adjustClock(-45)">-45</button>
+        <button onclick="adjustClock(-60)">-1:00</button>
+        <button onclick="adjustClock(15)">+15</button>
+        <button onclick="endQuarter()">End Q</button>
+      </div>
+      <details class="setup-drawer">
+        <summary>Setup / Rosters / Score</summary>
+        <div class="input-row">
+          <label>Opponent <input id="opponentInput" value="Opponent" /></label>
+          <label>EVG Score <input id="homeScoreInput" type="number" value="0" /></label>
+          <label>OPP Score <input id="awayScoreInput" type="number" value="0" /></label>
+        </div>
+        <div class="input-row two">
+          <label>EVG Numbers / Roster<textarea id="homeRosterInput" placeholder="2 Smith\n5 Jones\n7 Miller"></textarea></label>
+          <label>Opponent Numbers / Roster<textarea id="awayRosterInput" placeholder="1\n3\n8\n12\n21"></textarea></label>
+        </div>
+        <button class="secondary" onclick="saveRostersFromInputs()">Save Rosters</button>
+      </details>
+    </section>
+
+    <section class="input-grid-compact">
+      <div class="card control-panel compact-card">
+        <h2>Play</h2>
+        <div class="button-grid play-compact" id="playTypeButtons"></div>
+      </div>
+
+      <div class="card control-panel compact-card">
+        <h2>Player #</h2>
+        <div class="role-toggle mini">
+          <button id="rolePrimaryBtn" class="active" onclick="setPlayerRole('primary')">Primary/QB</button>
+          <button id="roleSecondaryBtn" onclick="setPlayerRole('secondary')">Receiver/Return</button>
+        </div>
+        <div class="roster-toggle mini">
+          <button id="offenseRosterHome" onclick="setPlayerRosterView('home')">EVG</button>
+          <button id="offenseRosterAway" onclick="setPlayerRosterView('away')">OPP</button>
+          <button onclick="clearSelectedPlayer()">Clear</button>
+        </div>
+        <div id="selectedPlayerSummary" class="mini-selected">Primary: — • Secondary: —</div>
+        <div class="number-grid compact-numbers" id="playerButtons"></div>
+      </div>
+
+      <div class="card control-panel compact-card">
+        <h2>Yards</h2>
+        <div class="button-grid yards compact-yards" id="resultButtons"></div>
+        <label class="custom-box compact-custom">Custom <input id="customYardsInput" type="number" placeholder="13 or -7" oninput="setCustomYards()" /></label>
+      </div>
+
+      <div class="card control-panel compact-card">
+        <h2>Defense</h2>
+        <div class="defense-summary" id="defenseSelectionSummary">No defensive stats selected.</div>
+        <div class="roster-toggle mini">
+          <button id="defenseRosterHome" onclick="setDefenseRosterView('home')">EVG DEF</button>
+          <button id="defenseRosterAway" onclick="setDefenseRosterView('away')">OPP DEF</button>
+          <button onclick="clearDefenseSelections()">Clear</button>
+        </div>
+        <div class="button-grid small stat-types compact-stats" id="defenseStatTypeButtons"></div>
+        <div class="number-grid compact-numbers defense-nums" id="defensePlayerButtons"></div>
+      </div>
+    </section>
+
+    <section class="card result-confirm">
+      <div>
+        <h2>Result</h2>
+        <div class="button-grid small result-flags">
+          <button id="flag-firstDown" onclick="setFlag('firstDown')">1st Down</button>
+          <button id="flag-touchdown" onclick="setFlag('touchdown')">TD</button>
+          <button id="flag-incomplete" onclick="setFlag('incomplete')">Incomplete</button>
+          <button id="flag-outOfBounds" onclick="setFlag('outOfBounds')">OOB</button>
+          <button id="flag-penalty" onclick="setFlag('penalty')">Penalty</button>
+          <button id="flag-turnover" onclick="setFlag('turnover')">Turnover</button>
+        </div>
+      </div>
+      <div class="play-preview-box">
+        <h2>Current Play</h2>
+        <p id="currentPlayPreview">Choose play type, player, and result.</p>
+        <button class="confirm" onclick="confirmPlay()">Confirm Play</button>
+      </div>
+    </section>
+
+    <section class="card input-play-log">
+      <div class="log-head">
+        <h2>Entered Plays</h2>
+        <select id="playLogQuarter" onchange="renderInputPlayLog()">
+          <option value="all">All</option>
+          <option value="Q1">Q1</option>
+          <option value="Q2">Q2</option>
+          <option value="Q3">Q3</option>
+          <option value="Q4">Q4</option>
+          <option value="OT">OT</option>
+        </select>
+      </div>
+      <div id="inputPlayLog" class="input-log-feed">No plays entered yet.</div>
+    </section>
+  </main>
+
+  <script src="live-script.js"></script>
+  <script>buildInputPage();</script>
+</body>
+</html>

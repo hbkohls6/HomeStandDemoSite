@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lift-A-Thon Live | Evergreen Vikings Football</title>
+  <style>
+    :root{--green:#0B3D2E;--gold:#D4A017;--dark:#061812}
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{margin:0;font-family:Inter,Arial,sans-serif;background:linear-gradient(135deg,#061812,#0B3D2E,#061812);color:white;overflow:hidden}
+
+    .top{height:52px;padding:10px 24px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(255,255,255,.15)}
+    .brand{font-weight:1000;text-transform:uppercase;font-size:22px;line-height:1}
+    .brand span{color:var(--gold)}
+    .home{color:white;text-decoration:none;font-weight:900;border:1px solid rgba(255,255,255,.25);padding:8px 12px;border-radius:10px;font-size:12px;text-transform:uppercase}
+
+    .wrap{height:calc(100vh - 88px);padding:10px 18px 0;max-width:1700px;margin:0 auto;display:grid;grid-template-rows:auto auto 1fr;gap:8px}
+
+    .now{border:2px solid var(--gold);border-radius:20px;overflow:hidden;background:rgba(0,0,0,.34);box-shadow:0 14px 45px rgba(0,0,0,.28)}
+    .now-head{background:var(--gold);color:var(--green);text-align:center;font-size:18px;font-weight:1000;text-transform:uppercase;letter-spacing:.22em;padding:6px}
+    .now-grid{padding:10px 16px}
+    .player-row{text-align:center;padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,.12)}
+    .info-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;text-align:center;padding-top:10px}
+
+    .label{color:var(--gold);font-size:10px;font-weight:1000;text-transform:uppercase;letter-spacing:.14em;margin-bottom:3px}
+    .player{font-size:clamp(42px,6vw,78px);font-weight:1000;text-transform:uppercase;line-height:.88}
+    .sub{font-size:17px;color:rgba(255,255,255,.78);font-weight:800;margin-top:3px}
+    .big{font-size:clamp(24px,3vw,40px);font-weight:1000;text-transform:uppercase;line-height:.95}
+
+    .middle{display:grid;grid-template-columns:1fr 1fr 3fr;gap:8px;align-items:stretch}
+    .stat{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.12);border-radius:14px;text-align:center;padding:8px;min-height:58px}
+    .stat strong{display:block;color:var(--gold);font-size:24px;line-height:1}
+    .stat span{font-weight:900;color:rgba(255,255,255,.75);text-transform:uppercase;font-size:10px}
+
+    .thermo-card{background:rgba(0,0,0,.34);border:1px solid rgba(212,160,23,.6);border-radius:16px;padding:10px 14px;display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center}
+    .thermo-title{color:var(--gold);font-weight:1000;text-transform:uppercase;letter-spacing:.14em;font-size:10px;margin-bottom:2px}
+    .thermo-money{font-size:clamp(26px,3.3vw,42px);font-weight:1000;line-height:.95}
+    .goalbar{height:22px;background:rgba(255,255,255,.14);border-radius:999px;overflow:hidden;border:1px solid rgba(255,255,255,.18)}
+    .goalfill{height:100%;background:linear-gradient(90deg,#D4A017,#ffd86b);width:0%;transition:.4s width}
+    .goal-text{font-size:18px;color:rgba(255,255,255,.8);font-weight:1000;text-align:right;white-space:nowrap}
+
+    .boards-area{min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .board-wrap{min-height:0;display:grid;grid-template-rows:auto 1fr;gap:6px}
+    .board-header{display:flex;justify-content:space-between;align-items:end}
+    .board-header h2{margin:0;color:white;font-size:clamp(24px,3vw,38px);line-height:.95;text-transform:uppercase;letter-spacing:-.03em}
+    .board-sub{color:var(--gold);font-weight:1000;text-transform:uppercase;font-size:10px;white-space:nowrap}
+
+    .board{height:100%;background:rgba(0,0,0,.38);border:1px solid rgba(212,160,23,.55);border-radius:18px;overflow:hidden}
+    table{width:100%;height:100%;border-collapse:collapse;table-layout:fixed}
+    td{padding:5px 12px;border-bottom:1px solid rgba(255,255,255,.08);height:20%}
+    tr:last-child td{border-bottom:0}
+    .rank{color:var(--gold);font-size:clamp(22px,2.6vw,34px);font-weight:1000;width:58px;text-align:center}
+    .name{font-size:clamp(17px,2.2vw,28px);font-weight:1000;text-transform:uppercase;line-height:1}
+    .class{display:block;color:rgba(255,255,255,.6);font-size:12px;font-weight:800;margin-top:2px}
+    .result{text-align:right;color:var(--gold);font-size:clamp(20px,2.6vw,34px);font-weight:1000;white-space:nowrap;width:165px}
+    .empty{text-align:center;color:rgba(255,255,255,.55);font-weight:900;font-size:24px}
+
+    .ticker{height:36px;position:fixed;bottom:0;left:0;right:0;background:var(--gold);color:var(--green);font-weight:1000;text-transform:uppercase;white-space:nowrap;overflow:hidden;padding:9px 0;z-index:20}
+    .ticker div{display:inline-block;padding-left:100%;animation:ticker 42s linear infinite}
+    @keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-100%)}}
+
+    @media(max-width:900px){
+      body{overflow:auto}
+      .top{height:auto;padding:9px 14px}
+      .brand{font-size:17px}
+      .home{display:none}
+      .wrap{height:auto;padding:8px 10px 48px;display:block}
+      .now,.middle,.boards-area{margin-bottom:10px}
+      .player{font-size:38px}
+      .info-row,.middle,.boards-area{grid-template-columns:1fr}
+      .big{font-size:24px}
+      .goal-text{text-align:left;font-size:14px}
+      .board-header h2{font-size:26px}
+      .board-sub{display:none}
+      td{padding:5px 8px}
+      .rank{font-size:24px;width:42px}
+      .name{font-size:18px}
+      .class{font-size:11px}
+      .result{font-size:20px;width:105px}
+    }
+  </style>
+</head>
+
+<body>
+  <div class="top">
+    <div class="brand">Evergreen Vikings <span>Lift-A-Thon Live</span></div>
+    <a class="home" href="index.html">Back to Website</a>
+  </div>
+
+  <main class="wrap">
+    <section class="now">
+      <div class="now-head" id="status">Now Lifting</div>
+      <div class="now-grid">
+        <div class="player-row">
+          <div class="label">Player</div>
+          <div class="player" id="player">Enter Player</div>
+          <div class="sub" id="classYear">Class</div>
+        </div>
+
+        <div class="info-row">
+          <div>
+            <div class="label">Lift</div>
+            <div class="big" id="lift">Lift</div>
+          </div>
+          <div>
+            <div class="label">Current Attempt</div>
+            <div class="big"><span id="attempt">0</span> lbs</div>
+          </div>
+          <div>
+            <div class="label">Player Total Pounds</div>
+            <div class="big"><span id="playerTotalWeight">0</span> lbs</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="middle">
+      <div class="stat">
+        <strong id="teamPounds">0</strong>
+        <span>Team Total Pounds</span>
+      </div>
+
+      <div class="stat">
+        <strong id="prCount">0</strong>
+        <span>PRs</span>
+      </div>
+
+      <div class="thermo-card">
+        <div>
+          <div class="thermo-title">Team Raised</div>
+          <div class="thermo-money" id="teamRaised">$0</div>
+        </div>
+        <div class="goalbar">
+          <div class="goalfill" id="goalFill"></div>
+        </div>
+        <div class="goal-text" id="goalText">Goal: $0</div>
+      </div>
+    </section>
+
+    <section class="boards-area">
+      <div class="board-wrap">
+        <div class="board-header">
+          <div>
+            <div class="label">Strength / Jump Leaderboard</div>
+            <h2 id="strengthBoardTitle">Bench Top 5</h2>
+          </div>
+          <div class="board-sub">Rotating</div>
+        </div>
+        <div id="strengthLeaderboard"></div>
+      </div>
+
+      <div class="board-wrap">
+        <div class="board-header">
+          <div>
+            <div class="label">Speed Leaderboard</div>
+            <h2 id="speedBoardTitle">10 Yard Top 5</h2>
+          </div>
+          <div class="board-sub">Rotating</div>
+        </div>
+        <div id="speedLeaderboard"></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="ticker">
+    <div id="tickerText">Thank you to our sponsors.</div>
+  </div>
+
+<script>
+const API_BASE = "https://api.sheetbest.com/sheets/153b7278-e555-44c7-b279-60d05d2c69cf";
+
+const LIFTS = ["Bench","Squat","Power Clean","Trap Bar Deadlift"];
+const STRENGTH_EVENTS = ["Bench","Squat","Power Clean","Trap Bar Deadlift","Broad Jump"];
+const SPEED_EVENTS = ["10 Yard","Flying 20","40 Yard","5-10-5 Shuttle","MPH"];
+const ALL_EVENTS = [...STRENGTH_EVENTS,...SPEED_EVENTS];
+const SPEED_LOW_FIRST = ["10 Yard","Flying 20","40 Yard","5-10-5 Shuttle"];
+const HIGH_FIRST = ["Bench","Squat","Power Clean","Trap Bar Deadlift","Broad Jump","MPH"];
+
+let activeStrengthIndex = 0;
+let activeSpeedIndex = 0;
+let latestRows = [];
+let latestSponsors = [];
+
+function cleanText(value){
+  return String(value ?? "").trim();
+}
+
+function num(value){
+  if(value === null || value === undefined) return null;
+  const cleaned = String(value).replace(/[^0-9.-]/g,"").trim();
+  if(cleaned === "") return null;
+  const n = Number(cleaned);
+  return Number.isFinite(n) ? n : null;
+}
+
+function money(value){
+  const n = num(value) || 0;
+  return "$" + n.toLocaleString();
+}
+
+function getCell(row, names, index){
+  for(const name of names){
+    if(row[name] !== undefined && row[name] !== null && cleanText(row[name]) !== "") {
+      return cleanText(row[name]);
+    }
+  }
+
+  const values = Object.values(row || {});
+  const fallback = values[index];
+
+  return fallback !== undefined && fallback !== null ? cleanText(fallback) : "";
+}
+
+function v(row, keys){
+  return getCell(row, keys, 0);
+}
+
+function normalizeEvent(value){
+  const raw = cleanText(value);
+  const key = raw.toLowerCase().replace(/[-_]/g," ").replace(/\s+/g," ").trim();
+
+  if(key.includes("mph")) return "MPH";
+  if(key.includes("5 10 5") || key.includes("shuttle") || key.includes("pro")) return "5-10-5 Shuttle";
+  if(key.includes("flying") || key.includes("fly") || key === "20" || key.includes("20 yard")) return "Flying 20";
+  if(key === "40" || key.includes("40 yard") || key.includes("40 dash") || key.includes("40")) return "40 Yard";
+  if(key === "10" || key.includes("10 yard") || key.includes("10")) return "10 Yard";
+  if(key.includes("broad")) return "Broad Jump";
+  if(key.includes("bench")) return "Bench";
+  if(key.includes("squat")) return "Squat";
+  if(key.includes("clean")) return "Power Clean";
+  if(key.includes("deadlift") || key.includes("trap")) return "Trap Bar Deadlift";
+
+  return raw;
+}
+
+function eventKey(event){
+  return normalizeEvent(event).toLowerCase();
+}
+
+function broadJumpInches(value){
+  const raw = cleanText(value);
+  if(raw === "") return null;
+
+  const feetInches = raw.match(/^(\d+)\s*'\s*(\d+(?:\.\d+)?)\s*"?$/);
+  if(feetInches) return Number(feetInches[1]) * 12 + Number(feetInches[2]);
+
+  const numeric = Number(raw);
+  if(Number.isFinite(numeric)){
+    const feet = Math.floor(numeric);
+    const inches = Math.round((numeric - feet) * 12);
+    return feet * 12 + inches;
+  }
+
+  return null;
+}
+
+async function fetchTab(tab){
+  const urls = [
+    `${API_BASE}/tabs/${encodeURIComponent(tab)}`,
+    `${API_BASE}/${encodeURIComponent(tab)}`,
+    `${API_BASE}?sheet=${encodeURIComponent(tab)}`,
+    `${API_BASE}?tab=${encodeURIComponent(tab)}`
+  ];
+
+  for(const url of urls){
+    try{
+      const res = await fetch(url,{cache:"no-store"});
+      if(res.ok){
+        const data = await res.json();
+        if(Array.isArray(data)) return data;
+        if(data && Array.isArray(data.data)) return data.data;
+      }
+    }catch(e){}
+  }
+
+  return [];
+}
+
+function normalize(row){
+  const player = getCell(row,["Player","Name"],0);
+  const classYear = getCell(row,["Class","Grade"],1);
+  const event = normalizeEvent(getCell(row,["Lift","Event","Test","Category","Metric"],2));
+  const result = getCell(row,["Result","Weight","Time","Distance","MPH"],3);
+  const unit = getCell(row,["Unit"],4);
+  const pr = getCell(row,["PR","Pr","Personal Record"],5);
+
+  return {player,classYear,event,result,unit,pr};
+}
+
+function isLift(event){
+  return LIFTS.includes(normalizeEvent(event));
+}
+
+function isSpeedLowFirst(event){
+  return SPEED_LOW_FIRST.includes(normalizeEvent(event));
+}
+
+function isBroad(event){
+  return normalizeEvent(event) === "Broad Jump";
+}
+
+function isMPH(event){
+  return normalizeEvent(event) === "MPH";
+}
+
+function resultValue(event,result){
+  if(result === null || result === undefined || cleanText(result) === "") return null;
+  if(isBroad(event)) return broadJumpInches(result);
+  return num(result);
+}
+
+function formatBroadJump(value){
+  const raw = cleanText(value);
+  if(raw.includes("'") || raw.includes('"')) return raw;
+
+  const inchesTotal = broadJumpInches(raw);
+  if(inchesTotal === null) return raw;
+
+  const feet = Math.floor(inchesTotal / 12);
+  const inches = inchesTotal % 12;
+
+  return `${feet}'${inches}"`;
+}
+
+function formatResult(event,row){
+  if(row.result === null || row.result === undefined || cleanText(row.result) === "") return "";
+  if(isBroad(event)) return formatBroadJump(row.result);
+  if(isMPH(event)) return `${Number(num(row.result) || 0).toFixed(2)} mph`;
+  if(isSpeedLowFirst(event)) return `${row.result} sec`;
+  if(isLift(event)) return `${Math.round(num(row.result) || 0)} lbs`;
+  return row.result;
+}
+
+function isHigherBetter(event){
+  return HIGH_FIRST.includes(normalizeEvent(event));
+}
+
+function bestByPlayer(rows,event){
+  const target = eventKey(event);
+  const map = new Map();
+
+  rows.forEach(r=>{
+    if(eventKey(r.event) !== target) return;
+    if(r.result === null || r.result === undefined || cleanText(r.result) === "") return;
+
+    const value = resultValue(event,r.result);
+    if(value === null || !r.player) return;
+
+    const key = r.player.trim().toLowerCase();
+    const current = map.get(key);
+
+    if(!current){
+      map.set(key,{...r,value});
+      return;
+    }
+
+    if(isHigherBetter(event)){
+      if(value > current.value) map.set(key,{...r,value});
+    }else{
+      if(value < current.value) map.set(key,{...r,value});
+    }
+  });
+
+  return Array.from(map.values());
+}
+
+function leaderboard(rows,event){
+  const filtered = bestByPlayer(rows,event);
+
+  filtered.sort((a,b)=>{
+    if(isHigherBetter(event)) return b.value - a.value;
+    return a.value - b.value;
+  });
+
+  return filtered.slice(0,5);
+}
+
+function rankRows(rows){
+  let previousValue = null;
+  let previousRank = 0;
+
+  return rows.map((row,index)=>{
+    const currentRank = index + 1;
+    const rank = previousValue !== null && row.value === previousValue ? previousRank : currentRank;
+
+    previousValue = row.value;
+    previousRank = rank;
+
+    return {...row,rank};
+  });
+}
+
+function renderBoard(event,rows){
+  const board = rankRows(leaderboard(rows,event));
+
+  const body = board.length
+    ? board.map(r=>`
+      <tr>
+        <td class="rank">${r.rank}</td>
+        <td>
+          <span class="name">${r.player}</span>
+          <span class="class">${r.classYear}</span>
+        </td>
+        <td class="result">${formatResult(event,r)}</td>
+      </tr>
+    `).join("")
+    : `<tr><td class="empty" colspan="3">Waiting on results</td></tr>`;
+
+  return `<article class="board"><table><tbody>${body}</tbody></table></article>`;
+}
+
+function renderBoards(){
+  const strengthEvent = STRENGTH_EVENTS[activeStrengthIndex] || STRENGTH_EVENTS[0];
+  const speedEvent = SPEED_EVENTS[activeSpeedIndex] || SPEED_EVENTS[0];
+
+  document.getElementById("strengthBoardTitle").textContent = `${strengthEvent} Top 5`;
+  document.getElementById("speedBoardTitle").textContent = `${speedEvent} Top 5`;
+
+  document.getElementById("strengthLeaderboard").innerHTML = renderBoard(strengthEvent, latestRows);
+  document.getElementById("speedLeaderboard").innerHTML = renderBoard(speedEvent, latestRows);
+}
+
+function playerTotalPounds(playerName, rows){
+  const target = cleanText(playerName).toLowerCase();
+  if(!target) return 0;
+
+  return rows.reduce((sum,r)=>{
+    if(cleanText(r.player).toLowerCase() !== target) return sum;
+    if(!isLift(r.event)) return sum;
+
+    const value = num(r.result);
+    if(!value) return sum;
+
+    return sum + value;
+  },0);
+}
+
+function renderTicker(){
+  const sponsorText = latestSponsors.length
+    ? latestSponsors.map(s => " • " + v(s,["Sponsor","Name","Business Name"])).join("")
+    : " • Evergreen Football Community • Viking Supporters";
+
+  document.getElementById("tickerText").textContent = `Thank you to our sponsors${sponsorText}`;
+}
+
+setInterval(()=>{
+  activeStrengthIndex = (activeStrengthIndex + 1) % STRENGTH_EVENTS.length;
+  activeSpeedIndex = (activeSpeedIndex + 1) % SPEED_EVENTS.length;
+  renderBoards();
+  renderTicker();
+},8000);
+
+async function loadData(){
+  const [currentRows,resultRows,sponsorRows,totalRows] = await Promise.all([
+    fetchTab("Current Lifter"),
+    fetchTab("Results"),
+    fetchTab("Sponsors"),
+    fetchTab("Event Totals")
+  ]);
+
+  const c = currentRows[0] || {};
+  const rows = resultRows.map(normalize);
+
+  latestRows = rows;
+  latestSponsors = sponsorRows;
+
+  const currentPlayer = getCell(c,["Player","Name"],0) || "Enter Player";
+
+  document.getElementById("status").textContent = getCell(c,["Status"],5) || "Now Lifting";
+  document.getElementById("player").textContent = currentPlayer;
+
+  const cls = getCell(c,["Class","Grade"],1);
+  document.getElementById("classYear").textContent = cls ? `Class of ${cls}` : "Class";
+
+  document.getElementById("lift").textContent = normalizeEvent(getCell(c,["Lift","Event"],2)) || "Lift";
+  document.getElementById("attempt").textContent = getCell(c,["Current Attempt","CurrentAttempt","Attempt"],3) || "0";
+
+  const teamTotalPounds = rows.reduce((sum,r)=>{
+    const value = num(r.result);
+    if(!value || !isLift(r.event)) return sum;
+    return sum + value;
+  },0);
+
+  const currentPlayerTotal = playerTotalPounds(currentPlayer, rows);
+  const prCount = rows.filter(r => String(r.pr).toLowerCase() === "yes").length;
+
+  const totals = totalRows[0] || {};
+  const raised = num(getCell(totals,["Team Raised","Raised","Total Raised"],0)) || 0;
+  const goal = num(getCell(totals,["Goal","Fundraising Goal"],1)) || 0;
+  const goalPercent = goal ? Math.min(100,Math.round((raised/goal)*100)) : 0;
+
+  document.getElementById("playerTotalWeight").textContent = Math.round(currentPlayerTotal).toLocaleString();
+  document.getElementById("teamPounds").textContent = Math.round(teamTotalPounds).toLocaleString();
+  document.getElementById("prCount").textContent = prCount;
+  document.getElementById("teamRaised").textContent = money(raised);
+  document.getElementById("goalFill").style.width = goalPercent + "%";
+  document.getElementById("goalText").textContent = goal ? `${goalPercent}% of ${money(goal)}` : "Goal not set";
+
+  renderBoards();
+  renderTicker();
+}
+
+loadData();
+setInterval(loadData,15000);
+</script>
+</body>
+</html>
